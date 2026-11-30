@@ -1,12 +1,32 @@
-# Stock Price Direction Prediction
+# Stock Price Direction Prediction & Strategy Backtest
 
-Can technical indicators predict whether a stock will close higher tomorrow? This project tests that with three machine learning models on Apple (AAPL) daily prices from 2020 to 2024. It evaluates them honestly against naive baselines, using a leak-free, time-based train/test split.
+**Python · scikit-learn · XGBoost · ~1,000 trading days of Apple (AAPL) prices**
 
-**Main finding:** all three models reach about 50% accuracy on 2023 data, and none beats the simple rule "predict up every day" (56%). Trading on the models' signals also underperformed buy-and-hold. This is consistent with the weak-form efficient market hypothesis: past prices alone carry little next-day signal.
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white" alt="pandas">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/XGBoost-189FDD" alt="XGBoost">
+  <img src="https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white" alt="Jupyter">
+  <img src="https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white" alt="pytest">
+  <img src="https://img.shields.io/badge/Tableau-E97627" alt="Tableau">
+</p>
 
-**[Interactive Tableau dashboard](https://public.tableau.com/views/AAPLStockPricePredictionusingML/Story?:language=en-GB&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)**
+This project tests a question at the heart of quantitative finance: can technical indicators predict whether a stock will close higher tomorrow? I engineered seven trend, momentum and volatility features from four years of AAPL daily prices, then trained Random Forest, Logistic Regression and XGBoost models on a strictly time-based split. I tested for look-ahead leakage and judged every model against naive baselines and a **trading backtest**, not just accuracy. The answer was no: none of the models beat simply buying and holding. That result is consistent with the weak-form efficient market hypothesis.
 
-## Results
+**[View the interactive Tableau dashboard →](https://public.tableau.com/views/AAPLStockPricePredictionusingML/Story?:language=en-GB&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)**
+
+## Key results
+
+| | |
+|---|---|
+| **Test period** | 250 trading days in 2023 (trained on 2020-2022) |
+| **Best model accuracy** | 50.4% (Logistic Regression) |
+| **"Always up" baseline** | 56.0%, which no model beat |
+| **Best model strategy return** | +31% (XGBoost) vs **+55%** for buy-and-hold |
+| **Leakage protection** | Chronological split plus a unit test that checks for look-ahead bias |
+
+## Detailed results
 
 Test period: 250 trading days in 2023. Models were trained on 2020-2022.
 
@@ -96,7 +116,3 @@ pytest
 - **Price-only features.** Market-wide data (index returns, VIX), earnings dates or news sentiment may carry signal that price history does not.
 - **No transaction costs** in the backtest. Including them would further reduce the strategy returns.
 - **No hyperparameter tuning.** Tuning with time-series cross-validation is a natural next step, though it is unlikely to close a six-point gap to the baseline.
-
-## Tools
-
-Python · pandas · NumPy · scikit-learn · XGBoost · yfinance · matplotlib · Jupyter · pytest · Tableau Public
