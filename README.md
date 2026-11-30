@@ -85,8 +85,8 @@ Test period: 250 trading days in 2023. Models were trained on 2020-2022.
 ## Getting started
 
 ```bash
-git clone https://github.com/kuriansbiju/stock-price-predictor.git
-cd stock-price-predictor
+git clone https://github.com/kuriansbiju/stock-direction-prediction.git
+cd stock-direction-prediction
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
